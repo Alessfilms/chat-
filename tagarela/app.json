@@ -1,0 +1,61 @@
+{
+  "expo": {
+    "name": "Tagarela",
+    "slug": "tagarela",
+    "scheme": "tagarela",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#14191E",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "app.tagarela.mobile",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "O Tagarela usa o microfone para avaliar a sua pronúncia.",
+        "NSSpeechRecognitionUsageDescription": "O Tagarela usa o reconhecimento de voz para comparar a sua fala com a frase da lição."
+      }
+    },
+    "android": {
+      "package": "app.tagarela.mobile",
+      "adaptiveIcon": {
+        "backgroundColor": "#14191E",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": ["android.permission.RECORD_AUDIO"],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-audio",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160,
+          "resizeMode": "contain",
+          "backgroundColor": "#14191E"
+        }
+      ],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "O Tagarela usa o microfone para avaliar a sua pronúncia.",
+          "speechRecognitionPermission": "O Tagarela usa o reconhecimento de voz para comparar a sua fala com a frase da lição.",
+          "androidSpeechServicePackages": ["com.google.android.googlequicksearchbox"]
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
